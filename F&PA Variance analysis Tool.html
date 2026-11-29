@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Variance Commentary Studio</title>
+<style>
+:root{--bg:#f4f5f8;--card:#fff;--tx:#12161f;--mu:#667085;--bd:#e4e7ec;--soft:#f2f4f7;--ac:#3454d1;--acs:#e8edff;--acx:#fff;--fav:#0e8a6b;--favs:#e3f5ef;--adv:#d4410c;--advs:#fdebe4;--wrn:#a8650b;--wrns:#fff3da;--tot:#3454d1;--sh:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1016;--card:#151a22;--tx:#e9edf3;--mu:#98a2b3;--bd:#262d38;--soft:#1c232d;--ac:#7c9bff;--acs:#1f2a4a;--acx:#0c1016;--fav:#36c79b;--favs:#12332b;--adv:#ff8a5c;--advs:#3b2018;--wrn:#f2b84b;--wrns:#3a2e12;--tot:#7c9bff;--sh:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1016;--card:#151a22;--tx:#e9edf3;--mu:#98a2b3;--bd:#262d38;--soft:#1c232d;--ac:#7c9bff;--acs:#1f2a4a;--acx:#0c1016;--fav:#36c79b;--favs:#12332b;--adv:#ff8a5c;--advs:#3b2018;--wrn:#f2b84b;--wrns:#3a2e12;--tot:#7c9bff;--sh:none;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0)}
+h1{font-size:18px;margin:0;letter-spacing:-.01em}h2{font-size:15px;margin:0 0 4px;letter-spacing:-.005em}h3{font-size:13px;margin:0 0 6px}
+p{margin:0}.m{color:var(--mu);font-size:12.5px}.sub{color:var(--mu);font-size:12px}
+.bar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--bd);padding-top:env(safe-area-inset-top,0)}
+.in{max-width:1080px;margin:0 auto;padding:0 16px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 6px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}.brand svg{flex:none}.brand p{color:var(--mu);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb{display:flex;gap:6px;flex:none}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{background:transparent;color:var(--mu);border:1px solid transparent;border-radius:999px;padding:6px 12px;font:inherit;font-weight:500;cursor:pointer;white-space:nowrap;margin:0}
+.tabs button[aria-selected=true]{background:var(--ac);color:var(--acx)}
+.tabs button:disabled{opacity:.45;cursor:not-allowed}
+.tabs b{display:inline-block;min-width:18px;padding:0 5px;margin-left:6px;border-radius:9px;background:var(--wrns);color:var(--wrn);font-size:11px;text-align:center}
+.tabs button[aria-selected=true] b{background:rgba(255,255,255,.25);color:inherit}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;padding:0 0 10px}
+.ctl label,.fld label{display:block;font-size:11px;color:var(--mu);margin-bottom:2px;font-weight:500}
+main{max-width:1080px;margin:0 auto;padding:16px}
+section[hidden],[hidden]{display:none!important}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+.card>h2+.m{margin-bottom:10px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);font:inherit}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+textarea{font-size:13px;resize:vertical}
+.ctl select,.ctl input{width:auto;min-width:96px}
+button{background:var(--ac);color:var(--acx);border:0;border-radius:9px;padding:8px 14px;font:inherit;font-weight:500;cursor:pointer;margin:8px 8px 0 0}
+button:hover{filter:brightness(1.07)}
+button.s{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+button.ib{background:var(--soft);color:var(--tx);border:1px solid var(--bd);padding:6px 10px;margin:0}
+button.lk{background:none;color:var(--ac);padding:2px 0;margin:0;text-decoration:underline;font-size:12px}
+.seg{display:inline-flex;border:1px solid var(--bd);border-radius:9px;overflow:hidden;background:var(--bg)}
+.seg button{margin:0;border-radius:0;background:transparent;color:var(--mu);padding:7px 12px}
+.seg button[aria-pressed=true]{background:var(--ac);color:var(--acx)}
+.drop{border:2px dashed var(--bd);border-radius:12px;padding:14px;background:var(--soft);transition:.15s}
+.drop.over{border-color:var(--ac);background:var(--acs)}
+.drop textarea{margin-top:8px;background:var(--card)}
+.file{display:inline-block;background:var(--acs);color:var(--ac);border-radius:9px;padding:7px 12px;cursor:pointer;font-weight:500}
+.file input{display:none}
+.radio{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:13px}.radio label{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--tx);margin:0}.radio input{width:auto}
+#err{color:var(--adv);font-size:13px;margin-top:8px;white-space:pre-line}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.k>div{background:var(--soft);border-radius:12px;padding:10px 12px;border:1px solid transparent}
+.k span{font-size:11.5px;color:var(--mu);display:block}.k b{display:block;font-size:19px;margin:2px 0;letter-spacing:-.01em}.k small{font-size:11.5px;color:var(--mu)}
+.p{color:var(--fav)}.n{color:var(--adv)}
+.bd{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
+.bd.fv{background:var(--favs);color:var(--fav)}.bd.ad{background:var(--advs);color:var(--adv)}.bd.wr{background:var(--wrns);color:var(--wrn)}.bd.ok{background:var(--soft);color:var(--mu);font-weight:500}.bd.in{background:var(--acs);color:var(--ac)}
+.w{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{font-size:11.5px;color:var(--mu);font-weight:600;position:sticky;top:0;background:var(--card)}
+tr.fl td{background:var(--wrns)}tr[data-go]{cursor:pointer}tr.tot td{font-weight:700;border-top:2px solid var(--bd)}
+.iss{display:flex;gap:8px;padding:8px 10px;border-radius:10px;margin-top:6px;font-size:13px;background:var(--soft)}
+.iss.warn{background:var(--wrns)}.iss.err{background:var(--advs)}.iss i{font-style:normal;flex:none}
+.ins{margin:0;padding:0;list-style:none}.ins li{padding:7px 0 7px 22px;border-bottom:1px solid var(--bd);position:relative}.ins li:last-child{border:0}.ins li:before{content:"›";position:absolute;left:6px;color:var(--ac);font-weight:700}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mu);margin:4px 0 6px}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+svg.ch{width:100%;height:auto;display:block}svg.ch text{fill:var(--tx);font-size:11px;text-anchor:middle}svg.ch .mu{fill:var(--mu);font-size:10px}svg.ch .ax{text-anchor:end}svg.ch .st{text-anchor:start}
+.gl{stroke:var(--bd);stroke-width:1}.zl{stroke:var(--mu);stroke-width:1}
+.cf{fill:var(--fav)}.ca{fill:var(--adv)}.ct{fill:var(--tot)}
+.hit{fill:transparent}.hit:hover{fill:var(--acs);opacity:.5}
+.rc{border:1px solid var(--bd);border-radius:12px;padding:12px;margin-top:10px;background:var(--card);scroll-margin-top:160px}
+.rc.flash{outline:2px solid var(--ac)}
+.rch{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.rch b{font-size:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{background:var(--soft);color:var(--tx);border:1px solid var(--bd);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:400;margin:0;cursor:pointer}
+.chip:hover{border-color:var(--ac);color:var(--ac);filter:none}
+.rcg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}@media(max-width:640px){.rcg{grid-template-columns:1fr}}
+.prog{height:8px;border-radius:6px;background:var(--soft);overflow:hidden;margin:8px 0 2px}.prog i{display:block;height:100%;background:var(--fav);transition:width .25s}
+.ban{background:var(--wrns);color:var(--wrn);padding:8px 12px;border-radius:10px;margin:8px 0;font-size:13px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.ban button{margin:0;padding:4px 10px}
+.btns button{margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.steps>div{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:13px}.steps b{display:block;margin-bottom:2px}
+#tip{position:fixed;z-index:99;pointer-events:none;background:var(--tx);color:var(--bg);padding:6px 9px;border-radius:8px;font-size:12px;max-width:260px;line-height:1.4}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:999px;font-size:13px;z-index:99;opacity:0;transition:opacity .2s;pointer-events:none}#toast.on{opacity:1}
+details{margin-top:10px}summary{cursor:pointer;color:var(--ac);font-weight:500;font-size:13px}
+.method{font-size:12.5px;color:var(--mu)}.method p{margin:6px 0}
+@media(max-width:640px){.brand p{display:none}.brand{flex:1}h1{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hb button{padding:5px 8px}main{padding:12px}.card{padding:13px}}
+html,body{overflow-x:hidden}
+#print{display:none}
+@media print{body>*:not(#print){display:none!important}#print{display:block!important;color:#000;background:#fff;padding:0}body{background:#fff}}
+</style></head><body>
+<div class="bar"><div class="in">
+ <div class="hd"><div class="brand">
+  <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="var(--ac)"/><rect x="6" y="14" width="5" height="14" rx="1.5" fill="#fff"/><rect x="14" y="8" width="5" height="9" rx="1.5" fill="#fff" opacity=".75"/><rect x="22" y="12" width="5" height="16" rx="1.5" fill="#fff"/></svg>
+  <div><h1>Variance Commentary Studio</h1><p>Budget vs actual → price / volume / mix / cost bridge → management commentary</p></div></div>
+  <div class="hb"><button class="ib" id="thm" title="Switch light / dark / auto theme" aria-label="Switch theme">◐ Theme</button><button class="ib" id="rst">Reset</button></div></div>
+ <nav class="tabs" id="tabs" role="tablist" aria-label="Workflow">
+  <button data-t="data" role="tab">1 · Data</button><button data-t="dash" role="tab" disabled>2 · Dashboard</button><button data-t="var" role="tab" disabled>3 · Variances &amp; reasons<b id="bg-var" hidden></b></button><button data-t="com" role="tab" disabled>4 · Commentary</button><button data-t="exp" role="tab" disabled>5 · Export</button></nav>
+ <div class="ctl" id="ctl" hidden>
+  <div><label for="mon">Month</label><select id="mon" data-cfg="month"></select></div>
+  <div><label>View</label><div class="seg" id="viewseg"><button data-v="month" aria-pressed="true">Month</button><button data-v="ytd" aria-pressed="false">Year to date</button></div></div>
+  <div><label for="unit">Amounts in</label><select id="unit" data-cfg="unit"><option value="auto">Auto (₹ / Lakh / Crore)</option><option value="full">Full rupees</option><option value="L">Lakhs</option><option value="Cr">Crores</option></select></div>
+ </div></div></div>
+
+<main>
+<section id="s-data">
+ <div class="card"><h2>Load your data</h2><p class="m">Paste straight from Excel (tab-separated) or CSV, or drop a CSV file. Column names are matched automatically (Budget_Units, Budget Qty, Actual Rate… all work); ₹, commas and brackets in numbers are handled.</p>
+  <div class="drop" id="drop"><label class="file">Choose CSV file<input type="file" id="fi" accept=".csv,.txt,.tsv,text/csv,text/plain"></label> <span class="m">&nbsp;or drag a file here, or paste below</span>
+   <textarea id="csv" rows="6" placeholder="Month, Product, Budget_Units, Budget_Price, Budget_Cost, Actual_Units, Actual_Price, Actual_Cost" spellcheck="false" aria-label="CSV data"></textarea></div>
+  <div class="radio" role="radiogroup" aria-label="Load mode"><label><input type="radio" name="mode" value="replace" checked> Replace all data</label><label><input type="radio" name="mode" value="append"> Add / update months (keeps existing data and your reasons): use this every month</label></div>
+  <button id="go">Analyse</button><button class="s" id="smp">Load sample data</button><button class="s" id="tpl">Download template</button>
+  <div id="err" role="alert"></div></div>
+ <div class="card" id="mapper" hidden><h2>Match your columns</h2><p class="m">Some columns could not be matched automatically. Pick the right column for each field.</p><div class="g" id="mapg"></div><button id="mapok">Apply mapping</button></div>
+ <div class="card" id="health" hidden><h2>Data health check</h2><p class="m">Automatic checks for the errors that most often distort a variance analysis. Nothing is changed silently: every fix is listed.</p><div class="k" id="hk" style="margin-top:8px"></div><div id="hi"></div></div>
+ <div class="card"><h2>Settings</h2><div class="g"><div class="fld"><label for="fy">Financial year starts in</label><select id="fy" data-cfg="fy"></select></div></div><p class="m" style="margin-top:8px">Used for year-to-date and full-year projections. India default is April. Your data and reasons are saved in this browser automatically; use <b>Export → Save project</b> for a portable backup.</p></div>
+ <div class="card"><h2>Method</h2><div class="method">
+  <p><b>Profit</b> = units × (price − unit cost), i.e. contribution. <b>Volume</b> = (total actual units ÷ total budget units − 1) × budget profit of the line: what the line would have earned if everything scaled evenly. <b>Mix</b> = (actual units − budget units × overall volume ratio) × budget unit margin: gain or loss from selling more or less of high-margin lines. <b>Price</b> = (actual − budget price) × actual units. <b>Cost</b> = (budget − actual unit cost) × actual units.</p>
+  <p>Because price and cost use actual units and volume/mix use budget margins, the four effects add up exactly to the variance for every line and every month, in any order (checked automatically). Year-to-date figures add up the monthly effects. Positive = favourable to profit; cost increases show as negative (adverse).</p>
+  <p>Limits: the tool cannot know <i>why</i> something happened. You supply the cause; the draft text is generated only from your numbers and your reasons. Unbudgeted lines (no budget units) are treated as having budget price and cost equal to actual, so the whole variance appears as volume/mix.</p></div></div>
+</section>
+
+<section id="s-dash" hidden>
+ <div class="card"><h2 id="dt">Result</h2><div class="k" id="kp" style="margin-top:8px"></div><p class="m" id="chk" style="margin-top:8px"></p></div>
+ <div class="card"><h2>What stands out</h2><ul class="ins" id="ins"></ul></div>
+ <div class="card"><h2>Profit bridge</h2><p class="m">Budget profit to actual profit. Axis does not start at zero.</p><div class="lg"><span><i style="background:var(--tot)"></i>Total</span><span><i style="background:var(--fav)"></i>Favourable (▲)</span><span><i style="background:var(--adv)"></i>Adverse (▼)</span></div><svg class="ch" id="c1" viewBox="0 0 640 300" role="img" aria-label="Profit bridge from budget to actual"></svg></div>
+ <div class="g2"><div class="card"><h2>Monthly trend</h2><p class="m">Variance each month and cumulative year to date.</p><div class="lg"><span><i style="background:var(--tot)"></i>Monthly variance</span><span><i style="background:var(--tx);height:3px;vertical-align:3px"></i>Cumulative</span></div><svg class="ch" id="c2" viewBox="0 0 520 260" role="img" aria-label="Monthly and cumulative variance"></svg></div>
+ <div class="card"><h2>Variance by product</h2><p class="m" id="c3t">Which lines created the gap.</p><div class="lg"><span><i style="background:var(--fav)"></i>Favourable</span><span><i style="background:var(--adv)"></i>Adverse</span></div><div id="c3w"></div></div></div>
+</section>
+
+<section id="s-var" hidden>
+ <div class="card"><h2>Materiality</h2><p class="m">A line is flagged when it crosses the thresholds below. Flagged lines need a reason before the commentary is final.</p>
+  <div class="g" style="margin-top:8px"><div class="fld"><label for="pct">Variance % of budget</label><input id="pct" type="number" min="0" step="0.5" data-cfg="pct"></div><div class="fld"><label for="amt">Variance amount (₹)</label><input id="amt" type="number" min="0" step="1000" data-cfg="amt"></div><div class="fld"><label for="rule">Flag when</label><select id="rule" data-cfg="rule"><option value="or">either threshold is crossed</option><option value="and">both thresholds are crossed</option></select></div></div></div>
+ <div class="card"><h2 id="vt">Variance detail</h2><p class="m" id="vh">Click a highlighted row to jump to its reason.</p><div class="w" style="margin-top:6px"><table id="tb"></table></div></div>
+ <div class="card"><h2>Reasons for flagged lines</h2><p class="m" id="rh"></p><div class="prog"><i id="pg" style="width:0"></i></div><p class="m" id="pgt"></p><div id="rs"></div></div>
+</section>
+
+<section id="s-com" hidden>
+ <div class="card"><h2>Commentary inputs</h2><div class="g"><div class="fld"><label for="tone">Format</label><select id="tone" data-cfg="tone"><option value="cfo">CFO summary (short)</option><option value="board">Board pack</option><option value="det">Detailed</option><option value="email">Email to management</option></select></div></div>
+  <div class="fld" style="margin-top:10px"><label for="gen">General business context for the month</label><input id="gen" data-cfg="gen" placeholder="e.g. Festive promotions ran in September; new distributor onboarded"></div>
+  <div class="fld" style="margin-top:10px"><label for="act">Management actions (separate with a semicolon). Leave blank for suggested actions</label><input id="act" data-cfg="act" placeholder="e.g. Review distributor terms; Renegotiate packaging contract"></div></div>
+ <div class="card"><h2 id="ct">Commentary</h2><p class="m" id="cs"></p><div class="ban" id="mb" hidden><span>You edited the text, so automatic updates are paused to protect your edits.</span><button id="regen">Regenerate from data</button></div><textarea id="cm" rows="16" style="margin-top:8px" aria-label="Commentary text"></textarea>
+  <div class="btns"><button id="cp1">Copy</button><button class="s" id="ai">Build AI prompt</button></div>
+  <div id="pw" hidden><p class="m" style="margin-top:8px">Paste this into Claude for polished wording. The numbers come from this tool; AI only writes.</p><textarea id="pt" rows="9"></textarea><button id="cp2">Copy prompt</button></div></div>
+</section>
+
+<section id="s-exp" hidden>
+ <div class="card"><h2>Report details</h2><div class="g"><div class="fld"><label for="ent">Entity / client</label><input id="ent" data-cfg="entity" placeholder="e.g. Origami Cellulo Pvt Ltd"></div><div class="fld"><label for="prep">Prepared by</label><input id="prep" data-cfg="prep"></div><div class="fld"><label for="rev">Reviewed by</label><input id="rev" data-cfg="rev"></div></div></div>
+ <div class="card"><h2>Report for this month</h2><p class="m">One-page pack for the selected month: results, bridge, variance table, reasons and commentary, with prepared/reviewed sign-off lines.</p><div class="btns"><button id="xw">Download Word (.doc)</button><button class="s" id="xp">Print / Save as PDF</button><button class="s" id="xc">Copy commentary</button></div></div>
+ <div class="card"><h2>All months</h2><p class="m">Everything for every month in one go, with all your saved reasons and commentary.</p><div class="btns"><button id="xx">Download Excel workbook</button></div><p class="m" style="margin-top:6px">Sheets: Summary, Variance Detail, Bridge, Commentary. Opens directly in Excel.</p></div>
+ <div class="card"><h2>Power BI tables</h2><p class="m">Clean tables for all months. Download each CSV (or copy it), then load them in Power BI Desktop.</p><div class="btns"><button id="xb">Generate Power BI tables</button></div><div id="pbo"></div></div>
+ <div class="card"><h2>Project backup</h2><p class="m">Saves data, reasons and settings in one file. Next month, load it, then use <b>Add / update months</b> on the Data tab.</p><div class="btns"><button id="xs">Save project (.json)</button><label class="file" style="margin-top:8px">Load project<input type="file" id="pj" accept=".json,application/json"></label></div></div>
+</section>
+</main>
+<div id="print"></div><div id="tip" hidden></div><div id="toast"></div>
+
+<script>
+const SAMPLE=`Month,Product,Budget_Units,Budget_Price,Budget_Cost,Actual_Units,Actual_Price,Actual_Cost
+Apr-26,Soap,10000,40,28,10000,40,28
+Apr-26,Shampoo,6000,120,78,6000,120,78
+Apr-26,Toothpaste,8000,65,40,8000,65,40
+Apr-26,Face Wash,3000,150,90,3000,150,90
+May-26,Soap,10100,40,28,10100,40,28
+May-26,Shampoo,6060,120,78,6121,120,80.34
+May-26,Toothpaste,8080,65,40,8080,65,40
+May-26,Face Wash,3030,150,90,2969,150,90
+Jun-26,Soap,10200,40,28,9894,40,28
+Jun-26,Shampoo,6120,120,78,6120,120,81.9
+Jun-26,Toothpaste,8160,65,40,8323,65,40
+Jun-26,Face Wash,3060,150,90,3060,150,90
+Jul-26,Soap,10300,40,28,9270,40,28
+Jul-26,Shampoo,6180,120,78,6118,120,83.46
+Jul-26,Toothpaste,8240,65,40,8487,65,40
+Jul-26,Face Wash,3090,150,90,3214,150,90
+Aug-26,Soap,10400,40,28,8944,40,28.28
+Aug-26,Shampoo,6240,120,78,6240,120,84.24
+Aug-26,Toothpaste,8320,65,40,8736,65,40
+Aug-26,Face Wash,3120,150,90,3307,144.0,90
+Sep-26,Soap,10500,40,28,8820,40,28.28
+Sep-26,Shampoo,6300,120,78,6426,120,85.02
+Sep-26,Toothpaste,8400,65,40,9576,64.35,40.4
+Sep-26,Face Wash,3150,150,90,3370,141.0,90`;
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NL='\n',sum=(a,f)=>a.reduce((t,r)=>t+(f?f(r):r),0);
+const MON=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'],MONL=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const REQ=[['month','Month / period'],['product','Product / item'],['bu','Budget units'],['bp','Budget price'],['bc','Budget unit cost'],['au','Actual units'],['ap','Actual price'],['ac','Actual unit cost']];
+const TYPES=['Timing','One-off','Structural','Budget assumption','External / market'];
+const TYPE_TXT={'Timing':'timing difference, expected to reverse','One-off':'one-off, not expected to recur','Structural':'structural, expected to persist: reforecast or corrective action needed','Budget assumption':'budget assumption no longer valid','External / market':'external or market-driven'};
+const OWNERS=['Sales','Commercial / Pricing','Procurement / Operations','Finance','Other'];
+const OWN_DEF={volume:'Sales',mix:'Sales',price:'Commercial / Pricing',cost:'Procurement / Operations'};
+const CHIPS={volume:{adv:['Lower distributor offtake','Stock-outs / supply constraint','Competitor activity','Demand phasing: sales shifted to another month'],fav:['Festive / promotional uplift','New distributor or channel added','Demand pulled forward from next month']},
+ price:{adv:['Higher trade discounts / schemes','Price realisation below list','Shift to lower-priced channel'],fav:['Price increase implemented','Lower promotional discounting']},
+ cost:{adv:['Raw material price increase','Packaging cost increase','Freight / logistics cost','Higher wastage / lower yield','Supplier increase not yet passed on to price'],fav:['Favourable procurement','Lower input prices']},
+ mix:{adv:['Shift towards lower-margin products'],fav:['Shift towards higher-margin products']}};
+
+const S={rows:[],months:[],minfo:{},parsed:true,products:[],cache:{},notes:{},issues:[],manual:false,tab:'data',raw:null,
+ cfg:{pct:8,amt:50000,rule:'or',unit:'auto',fy:4,tone:'cfo',view:'month',month:'',gen:'',act:'',entity:'',prep:'',rev:'',theme:''}};
+const KEY='variance-studio-v3';
+
+/* ---------- formatting ---------- */
+function L(x,s){const a=Math.abs(x),u=S.cfg.unit,full=()=>Math.round(a).toLocaleString('en-IN');let t;
+ if(u==='full')t=full();else if(u==='L')t=(a/1e5).toFixed(2)+' L';else if(u==='Cr')t=(a/1e7).toFixed(2)+' Cr';
+ else t=a>=1e7?(a/1e7).toFixed(2)+' Cr':a>=1e5?(a/1e5).toFixed(2)+' L':full();
+ return(x<-0.5?'−':(s&&x>0.5?'+':''))+'₹'+t}
+const P=x=>(x*100).toFixed(1)+'%';
+function AX(v,ref){if(S.cfg.unit!=='auto')return L(v);const a=Math.abs(v),r=Math.abs(ref),sg=v<-0.5?'−':'';return sg+'₹'+(r>=1e7?(a/1e7).toFixed(2)+' Cr':r>=1e5?(a/1e5).toFixed(2)+' L':Math.round(a).toLocaleString('en-IN'))}
+const cl=v=>Math.abs(v)<.5?'':v>0?'p':'n';
+const badge=v=>Math.abs(v)<.5?'':v>0?'<span class="bd fv">▲ Fav</span>':'<span class="bd ad">▼ Adv</span>';
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
+
+/* ---------- persistence ---------- */
+function persist(){try{localStorage.setItem(KEY,JSON.stringify({rows:S.rows,cfg:S.cfg,notes:S.notes}))}catch(e){}}
+let _pt;const saveSoon=()=>{clearTimeout(_pt);_pt=setTimeout(persist,350)};
+
+/* ---------- parsing ---------- */
+function splitCSV(text){text=text.replace(/^﻿/,'');const first=text.split(/\r?\n/).find(l=>l.trim())||'';let d=',',best=0;
+ ['\t',',',';','|'].forEach(c=>{const n=first.split(c).length;if(n>best){best=n;d=c}});
+ const out=[];let row=[],cur='',q=false;
+ for(let i=0;i<text.length;i++){const ch=text[i];
+  if(q){if(ch==='"'){if(text[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}
+  else if(ch==='"')q=true;else if(ch===d){row.push(cur);cur=''}
+  else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(cur);cur='';out.push(row);row=[]}else cur+=ch}
+ row.push(cur);out.push(row);return out.map(r=>r.map(x=>x.trim())).filter(r=>r.some(x=>x!==''))}
+function num(s){if(s==null)return NaN;let t=String(s).trim();if(!t)return NaN;const neg=/^\(.*\)$/.test(t);t=t.replace(/[₹$€£,\s()]/g,'').replace(/^Rs\.?/i,'');if(t==='')return NaN;const v=Number(t);return isNaN(v)?NaN:(neg?-v:v)}
+function guess(h){const n=h.toLowerCase().replace(/[^a-z]/g,'');
+ if(['month','period','date','monthyear','mth','months','periodmonth'].includes(n))return'month';
+ if(['product','item','sku','productname','productline','line','particulars','description','name','itemname'].includes(n))return'product';
+ const side=/budget|bud|plan|bgt|target/.test(n)?'b':/actual|act/.test(n)?'a':null;if(!side)return null;
+ const kind=/cost|cogs/.test(n)?'c':/price|rate|asp|realis/.test(n)?'p':/unit|qty|quant|vol|nos/.test(n)?'u':null;return kind?side+kind:null}
+function autoMap(H){const m={};REQ.forEach(([k])=>m[k]=-1);H.forEach((h,i)=>{const k=guess(h);if(k&&m[k]<0)m[k]=i});return m}
+function parseMonth(s){s=String(s).trim();let x,m,y;const nm=t=>{const i=MON.indexOf(t.slice(0,3).toLowerCase());return i<0?0:i+1},yy=t=>{t=+t;return t<100?2000+t:t};
+ if(x=s.match(/^(?:\d{1,2}[-\/ ])?([A-Za-z]{3,9})[-\/ ,']*(\d{2}|\d{4})$/)){m=nm(x[1]);y=yy(x[2]);if(m)return{y,m}}
+ if(x=s.match(/^(\d{4})[-\/](\d{1,2})(?:[-\/]\d{1,2})?$/)){m=+x[2];y=+x[1];if(m>=1&&m<=12)return{y,m}}
+ if(x=s.match(/^(\d{1,2})[-\/](\d{4})$/)){m=+x[1];y=+x[2];if(m>=1&&m<=12)return{y,m}}
+ return null}
+const canon=s=>{const p=parseMonth(s);return p?MONL[p.m-1]+'-'+String(p.y).slice(2):String(s).trim()};
+function buildRows(tbl,map){const out=[],errs=[];
+ tbl.slice(1).forEach((r,i)=>{const o={month:canon(r[map.month]||''),product:(r[map.product]||'').replace(/\s+/g,' ').trim()};
+  if(!o.month||!o.product){errs.push(`Row ${i+2}: month or product is blank, row skipped`);return}
+  let bad=false;REQ.slice(2).forEach(([k,nm])=>{const v=num(r[map[k]]);if(isNaN(v)){errs.push(`Row ${i+2} (${o.product}, ${o.month}): "${r[map[k]]==null?'':r[map[k]]}" in ${nm} is not a number, row skipped`);bad=true}o[k]=v});
+  if(!bad)out.push(o)});return{out,errs}}
+function mergeRows(rows){const m=new Map(),info={dups:0,variants:[]};
+ rows.forEach(r=>{const key=r.month+'|'+r.product.toLowerCase();let o=m.get(key);
+  if(!o){m.set(key,{...r,n:1,_bt:r.bu*r.bp,_bc:r.bu*r.bc,_at:r.au*r.ap,_ac:r.au*r.ac});return}
+  info.dups++;if(o.product!==r.product&&!info.variants.includes(r.product))info.variants.push(r.product);
+  o.n++;o.bu+=r.bu;o.au+=r.au;o._bt+=r.bu*r.bp;o._bc+=r.bu*r.bc;o._at+=r.au*r.ap;o._ac+=r.au*r.ac});
+ const out=[...m.values()].map(o=>{if(o.n>1){o.bp=o.bu?o._bt/o.bu:o.bp;o.bc=o.bu?o._bc/o.bu:o.bc;o.ap=o.au?o._at/o.au:o.ap;o.ac=o.au?o._ac/o.au:o.ac}
+  return{month:o.month,product:o.product,bu:o.bu,bp:o.bp,bc:o.bc,au:o.au,ap:o.ap,ac:o.ac}});return{out,info}}
+
+/* ---------- months / FY ---------- */
+function setup(){S.cache={};const seen=[];S.rows.forEach(r=>{if(!seen.includes(r.month))seen.push(r.month)});
+ let ok=true;const info={};seen.forEach((l,i)=>{const p=parseMonth(l);if(!p)ok=false;info[l]={y:p?p.y:0,m:p?p.m:0,ord:p?p.y*12+p.m:i}});
+ if(!ok)seen.forEach((l,i)=>info[l].ord=i);
+ seen.sort((a,b)=>info[a].ord-info[b].ord);S.months=seen;S.minfo=info;S.parsed=ok;
+ const pr=[];S.rows.forEach(r=>{if(!pr.includes(r.product))pr.push(r.product)});S.products=pr;
+ if(!S.months.includes(S.cfg.month))S.cfg.month=S.months[S.months.length-1]||''}
+const fyOf=l=>S.parsed?(S.minfo[l].m>=S.cfg.fy?S.minfo[l].y:S.minfo[l].y-1):0;
+const posOf=l=>S.parsed?((S.minfo[l].m-S.cfg.fy+12)%12)+1:S.months.indexOf(l)+1;
+
+/* ---------- core maths ---------- */
+function calcMonth(m){if(S.cache[m])return S.cache[m];const rs=S.rows.filter(r=>r.month===m);
+ const eff=rs.map(r=>{const un=r.bu===0&&r.bp===0;return{...r,bp:un?r.ap:r.bp,bc:un?r.ac:r.bc,un}});
+ const bu=sum(eff,r=>r.bu),au=sum(eff,r=>r.au),rr=bu?au/bu:1;
+ const items=eff.map(r=>{const mg=r.bp-r.bc,B=r.bu*mg,A=r.au*(r.ap-r.ac);
+  return{p:r.product,B,A,v:A-B,vol:(rr-1)*B,mix:(r.au-rr*r.bu)*mg,price:(r.ap-r.bp)*r.au,cost:(r.bc-r.ac)*r.au,
+   bu:r.bu,au:r.au,bp:r.bp,ap:r.ap,bc:r.bc,ac:r.ac,rb:r.bu*r.bp,ra:r.au*r.ap,un:r.un}});
+ const T=k=>sum(items,i=>i[k]);
+ return S.cache[m]={items,B:T('B'),A:T('A'),v:T('v'),vol:T('vol'),mix:T('mix'),price:T('price'),cost:T('cost'),rb:T('rb'),ra:T('ra')}}
+function agg(ms){const map=new Map(),K=['B','A','v','vol','mix','price','cost','rb','ra','bu','au'],T={};['B','A','v','vol','mix','price','cost','rb','ra'].forEach(k=>T[k]=0);
+ ms.forEach(m=>{const c=calcMonth(m);c.items.forEach(it=>{let o=map.get(it.p);if(!o){o={p:it.p};K.forEach(k=>o[k]=0);map.set(it.p,o)}K.forEach(k=>o[k]+=it[k])});Object.keys(T).forEach(k=>T[k]+=c[k])});
+ const items=[...map.values()].map(o=>({...o,bp:o.bu?o.rb/o.bu:0,ap:o.au?o.ra/o.au:0,bc:o.bu?(o.rb-o.B)/o.bu:0,ac:o.au?(o.ra-o.A)/o.au:0}));return{items,...T}}
+function ctxFor(m){const k=S.months.indexOf(m),fy=fyOf(m),ytdMs=S.months.filter(l=>fyOf(l)===fy&&S.minfo[l].ord<=S.minfo[m].ord),
+ n=S.parsed?posOf(m):ytdMs.length,rem=Math.max(0,12-n),vs=ytdMs.map(l=>calcMonth(l).v),ytd=sum(vs),last=vs.slice(-3),avg=sum(last)/last.length,c=calcMonth(m);
+ return{k,fy,ytdMs,n,rem,ytd,proj1:ytd+c.v*rem,proj2:ytd+avg*rem,nlast:last.length,prev:k>0?S.months[k-1]:null}}
+const viewData=()=>S.cfg.view==='ytd'?agg(ctxFor(S.cfg.month).ytdMs):calcMonth(S.cfg.month);
+function fl(it){if(Math.abs(it.v)<1)return false;const a=Math.abs(it.v)>=S.cfg.amt,p=it.B?Math.abs(it.v/it.B)>=S.cfg.pct/100:true;return S.cfg.rule==='and'?(a&&p):(a||p)}
+function rep(p,k){let c=0,w=0;for(let i=Math.max(0,k-3);i<k;i++){w++;const it=calcMonth(S.months[i]).items.find(x=>x.p===p);if(it&&it.v<0&&fl(it))c++}return{c,w}}
+function topDriver(it){return[['volume',it.vol],['mix',it.mix],['price',it.price],['cost',it.cost]].sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))[0]}
+const nk=(m,p)=>m+'|'+p,gn=(m,p)=>S.notes[nk(m,p)]||{};
+function sn(m,p,f,v){const k=nk(m,p);(S.notes[k]=S.notes[k]||{})[f]=v;saveSoon()}
+const flagged=m=>calcMonth(m).items.filter(fl).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v));
+const pending=m=>flagged(m).filter(it=>!(gn(m,it.p).r||'').trim()).length;
+function reconciles(){let bad=[];S.months.forEach(m=>{const c=calcMonth(m);if(Math.abs(c.vol+c.mix+c.price+c.cost-c.v)>1||c.items.some(i=>Math.abs(i.vol+i.mix+i.price+i.cost-i.v)>1))bad.push(m)});return bad}
+
+/* ---------- data checks ---------- */
+function runChecks(extra){const is=[],lst=(a,n=6)=>a.slice(0,n).join('; ')+(a.length>n?` … +${a.length-n} more`:'');
+ if(extra.errs&&extra.errs.length)is.push(['err',`${extra.errs.length} row(s) skipped: ${lst(extra.errs,4)}`]);
+ if(extra.dups)is.push(['info',`${extra.dups} duplicate Month + Product row(s) were merged (units added, prices weighted by units).`]);
+ if(extra.variants&&extra.variants.length)is.push(['info',`Product names with different spelling or case were treated as the same: ${lst(extra.variants)}.`]);
+ if(!S.parsed)is.push(['warn','Some month labels could not be read as dates (e.g. "Apr-26"). Months stay in file order and the full-year projection assumes the first month is the start of the year.']);
+ else{const ords=S.months.map(l=>S.minfo[l].ord),miss=[];for(let i=1;i<ords.length;i++)for(let o=ords[i-1]+1;o<ords[i];o++){const y=Math.floor((o-1)/12),mm=(o-1)%12;miss.push(MONL[mm]+'-'+String(y).slice(2))}
+  if(miss.length)is.push(['warn',`Month(s) missing between the first and last month in your data: ${lst(miss,12)}. Year-to-date covers only the months present.`])}
+ const miss=[];S.products.forEach(p=>{const ms=S.months.filter(m=>!S.rows.some(r=>r.month===m&&r.product===p));if(ms.length)miss.push(`${p} (${lst(ms,3)})`)});
+ if(miss.length)is.push(['warn',`Product has no row in some months, so it counts as zero budget and zero actual there: ${lst(miss)}.`]);
+ const a={neg:[],unb:[],mg:[],pr:[],un:[],z:[]};
+ S.rows.forEach(r=>{const t=`${r.product} ${r.month}`;
+  if(REQ.slice(2).some(([k])=>r[k]<0))a.neg.push(t);
+  if(r.bu===0&&r.bp===0)a.unb.push(t);
+  if(r.bc>=r.bp&&r.bp>0||r.ac>=r.ap&&r.ap>0)a.mg.push(t);
+  if(r.bp>0&&r.ap>0&&Math.abs(r.ap/r.bp-1)>.25)a.pr.push(t);
+  if(r.bu>0&&r.au>0&&(r.au/r.bu>3||r.au/r.bu<1/3))a.un.push(t);
+  if(r.bu>0&&r.au===0)a.z.push(t)});
+ if(a.neg.length)is.push(['warn',`Negative numbers found (check returns / credit notes): ${lst(a.neg)}.`]);
+ if(a.unb.length)is.push(['warn',`No budget for these lines: shown entirely as volume/mix, not price or cost: ${lst(a.unb)}.`]);
+ if(a.mg.length)is.push(['warn',`Unit cost is at or above price (zero or negative margin): ${lst(a.mg)}.`]);
+ if(a.pr.length)is.push(['warn',`Actual price differs from budget by more than 25%. Typing error or unit-of-measure mismatch? ${lst(a.pr)}.`]);
+ if(a.un.length)is.push(['warn',`Actual units are more than 3× or less than ⅓ of budget. Check units of measure: ${lst(a.un)}.`]);
+ if(a.z.length)is.push(['info',`Zero actual units against a budget: ${lst(a.z)}.`]);
+ S.issues=is}
+function renderHealth(){const bad=reconciles();$('health').hidden=false;
+ const first=S.months[0],last=S.months[S.months.length-1],w=S.issues.filter(i=>i[0]!=='info').length;
+ $('hk').innerHTML=[['Rows loaded',S.rows.length.toLocaleString('en-IN')],['Months',S.months.length+' ('+first+' to '+last+')'],['Products',S.products.length],['Maths check',bad.length?'✗ '+bad.join(', '):'✓ All months tie out'],['Items to review',w?w+' warning'+(w>1?'s':''):'None']].map(a=>`<div><span>${a[0]}</span><b style="font-size:15px">${esc(a[1])}</b></div>`).join('');
+ $('hi').innerHTML=S.issues.length?S.issues.map(i=>`<div class="iss ${i[0]}"><i>${i[0]==='err'?'✗':i[0]==='warn'?'⚠':'ℹ'}</i><span>${esc(i[1])}</span></div>`).join(''):'<div class="iss"><i>✓</i><span>No data issues found.</span></div>'}
+
+/* ---------- loading ---------- */
+function err(t){$('err').textContent=t||''}
+function analyse(){const txt=$('csv').value;err('');if(!txt.trim()){err('Paste data or choose a file first.');return}
+ let tbl;try{tbl=splitCSV(txt)}catch(e){err('Could not read the data.');return}
+ if(tbl.length<2){err('Add a header row and at least one data row.');return}
+ const map=autoMap(tbl[0]);S.raw=tbl;
+ if(Object.values(map).some(v=>v<0)){showMapper(tbl[0],map);return}
+ finish(tbl,map)}
+function showMapper(H,map){$('mapper').hidden=false;$('mapg').innerHTML=REQ.map(([k,nm])=>`<div class="fld"><label>${nm}</label><select data-map="${k}"><option value="-1">— choose column —</option>${H.map((h,i)=>`<option value="${i}" ${map[k]===i?'selected':''}>${esc(h)}</option>`).join('')}</select></div>`).join('');
+ err('Some columns need matching: see "Match your columns" below.')}
+function finish(tbl,map){const{out,errs}=buildRows(tbl,map);
+ if(!out.length){err('No valid rows found.\n'+errs.slice(0,5).join('\n'));return}
+ $('mapper').hidden=true;err('');
+ let rows=out;const mode=document.querySelector('input[name=mode]:checked').value;
+ if(mode==='append'&&S.rows.length){const nm=new Set(out.map(r=>r.month));rows=S.rows.filter(r=>!nm.has(r.month)).concat(out)}
+ const mg=mergeRows(rows);S.rows=mg.out;setup();S.manual=false;runChecks({errs,dups:mg.info.dups,variants:mg.info.variants});persist();
+ $('ctl').hidden=false;document.querySelectorAll('#tabs button').forEach(b=>b.disabled=false);
+ renderHealth();renderAll();go('dash');toast(mode==='append'?'Data updated: your reasons were kept':'Data analysed')}
+function readFile(f,cb){if(!f)return;const r=new FileReader();r.onload=()=>cb(String(r.result));r.readAsText(f)}
+
+/* ---------- tooltip & helpers ---------- */
+const tip=$('tip');
+function tipMove(e){const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-14;tip.style.left=Math.max(4,x)+'px';tip.style.top=Math.max(4,y)+'px'}
+document.addEventListener('pointerover',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(!t){tip.hidden=true;return}tip.innerHTML=esc(t.dataset.tip).replace(/\n/g,'<br>');tip.hidden=false;tipMove(e)});
+document.addEventListener('pointermove',e=>{if(!tip.hidden)tipMove(e)});
+addEventListener('scroll',()=>tip.hidden=true,{passive:true});
+function cp(text,msg){const done=()=>toast(msg||'Copied');
+ const fb=()=>{const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){toast('Copy failed: select and copy manually')}t.remove()};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,fb);else fb()}
+function dl(name,mime,text){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Downloaded '+name)}catch(e){toast('Download blocked: use Copy instead')}}
+
+/* ---------- charts ---------- */
+function chartBridge(c){const W=640,H=300,pl=62,pr=10,pt=24,pb=46;
+ const st=[['Budget',c.B,1],['Volume',c.vol],['Mix',c.mix],['Price',c.price],['Cost',c.cost],['Actual',c.A,1]];let cu=c.B;const bars=[],pts=[c.B,c.A];
+ st.forEach(([nm,v,t])=>{if(t)bars.push({nm,v,t:1,s:0,e:v,lv:v});else{bars.push({nm,v,s:cu,e:cu+v,lv:cu+v});cu+=v;pts.push(cu)}});
+ const mn=Math.min(...pts),mx=Math.max(...pts),pd=(mx-mn)*.25||Math.abs(mx)*.1||1,lo=mn-pd,hi=mx+pd,y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
+ const step=(W-pl-pr)/6,bw=step*.6;let g='';
+ for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;g+=`<line class="gl" x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}"/><text class="mu ax" x="${pl-6}" y="${y(v)+3}">${AX(v,Math.max(Math.abs(lo),Math.abs(hi)))}</text>`}
+ const body=bars.map((o,i)=>{const x=pl+i*step+(step-bw)/2,y1=y(Math.max(o.s,o.e)),y2=o.t?y(lo):y(Math.min(o.s,o.e)),h=Math.max(2,y2-y1),cls=o.t?'ct':o.v>=0?'cf':'ca';
+  const nx=bars[i+1],conn=nx?`<line class="zl" stroke-dasharray="3 3" x1="${x+bw}" x2="${x+step}" y1="${y(o.lv)}" y2="${y(o.lv)}"/>`:'';
+  const tipT=o.t?`${o.nm}: ${L(o.v)}`:`${o.nm}: ${L(o.v,1)}\n${o.v>=0?'Favourable':'Adverse'} to profit`;
+  return`<g data-tip="${esc(tipT)}"><rect class="hit" x="${pl+i*step}" y="${pt}" width="${step}" height="${H-pt-pb}"/>${conn}<rect class="${cls}" x="${x}" y="${y1}" width="${bw}" height="${h}" rx="3"/><text x="${x+bw/2}" y="${y1-6}" style="font-weight:600">${o.t?L(o.v):L(o.v,1)}</text><text x="${x+bw/2}" y="${H-pb+16}">${o.nm}</text>${o.t?'':`<text class="mu" x="${x+bw/2}" y="${H-pb+29}">${o.v>=0?'▲ Fav':'▼ Adv'}</text>`}</g>`}).join('');
+ $('c1').innerHTML=g+body}
+function chartTrend(m){const fy=fyOf(m),ms=S.months.filter(l=>fyOf(l)===fy),W=520,H=260,pl=62,pr=14,pt=22,pb=34;let cum=0;
+ const d=ms.map(l=>{const v=calcMonth(l).v;cum+=v;return{l,v,cum}}),vals=d.flatMap(o=>[o.v,o.cum]).concat(0),mn=Math.min(...vals),mx=Math.max(...vals),pd=(mx-mn)*.12||1,lo=mn-pd,hi=mx+pd,y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
+ const step=(W-pl-pr)/d.length,bw=Math.min(40,step*.55);let g='';
+ for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;g+=`<line class="gl" x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}"/><text class="mu ax" x="${pl-6}" y="${y(v)+3}">${AX(v,Math.max(Math.abs(lo),Math.abs(hi)))}</text>`}
+ g+=`<line class="zl" x1="${pl}" x2="${W-pr}" y1="${y(0)}" y2="${y(0)}"/>`;
+ const bars=d.map((o,i)=>{const x=pl+i*step+(step-bw)/2,a=y(Math.max(o.v,0)),b=y(Math.min(o.v,0)),sel=o.l===m;
+  return`<g data-tip="${esc(`${o.l}\nMonth: ${L(o.v,1)}\nCumulative: ${L(o.cum,1)}`)}"><rect class="hit" x="${pl+i*step}" y="${pt}" width="${step}" height="${H-pt-pb}"/><rect class="${o.v>=0?'cf':'ca'}" x="${x}" y="${a}" width="${bw}" height="${Math.max(1.5,b-a)}" rx="3" style="opacity:${sel?1:.55}"/><text class="mu" x="${x+bw/2}" y="${H-pb+15}" ${sel?'style="font-weight:700;fill:var(--tx)"':''}>${o.l}</text></g>`}).join('');
+ const pts=d.map((o,i)=>`${pl+i*step+step/2},${y(o.cum)}`).join(' '),lp=d[d.length-1],lx=pl+(d.length-1)*step+step/2;
+ const line=`<polyline points="${pts}" fill="none" stroke="var(--tx)" stroke-width="2"/>`+d.map((o,i)=>`<circle cx="${pl+i*step+step/2}" cy="${y(o.cum)}" r="4" fill="var(--tx)" stroke="var(--card)" stroke-width="2"/>`).join('')+`<text x="${Math.min(lx,W-40)}" y="${y(lp.cum)-10}" style="font-weight:600">${L(lp.cum,1)}</text>`;
+ $('c2').innerHTML=g+bars+line}
+function chartProducts(V){const its=V.items.slice().sort((a,b)=>b.v-a.v),rh=30,H=its.length*rh+14,W=560,nameW=110,padL=64,plotL=nameW+padL,plotR=W-64,mP=Math.max(0,...its.map(i=>i.v)),mN=Math.max(0,...its.map(i=>-i.v)),tot=(mP+mN)||1,pw=plotR-plotL,x0=plotL+pw*(mN/tot),sc=pw/tot;
+ const rows=its.map((it,i)=>{const yy=8+i*rh,w=Math.abs(it.v)*sc,x=it.v>=0?x0:x0-w,cls=it.v>=0?'cf':'ca';
+  return`<g data-tip="${esc(`${it.p}: ${L(it.v,1)}\nVolume ${L(it.vol,1)} · Mix ${L(it.mix,1)}\nPrice ${L(it.price,1)} · Cost ${L(it.cost,1)}`)}"><rect class="hit" x="0" y="${yy}" width="${W}" height="${rh}"/><text class="ax" x="${nameW}" y="${yy+rh/2+3}">${esc(it.p.length>16?it.p.slice(0,15)+'…':it.p)}</text><rect class="${cls}" x="${x}" y="${yy+6}" width="${Math.max(1.5,w)}" height="${rh-12}" rx="3"/><text class="${it.v>=0?'st':'ax'}" x="${it.v>=0?x0+w+5:x0-w-5}" y="${yy+rh/2+3}" style="font-weight:600">${L(it.v,1)}</text></g>`}).join('');
+ $('c3w').innerHTML=`<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Variance by product"><line class="zl" x1="${x0}" x2="${x0}" y1="2" y2="${H-2}"/>${rows}</svg>`}
+function spark(p,k){const ms=S.months.filter(l=>fyOf(l)===fyOf(S.cfg.month)&&S.minfo[l].ord<=S.minfo[S.cfg.month].ord),vs=ms.map(l=>{const it=calcMonth(l).items.find(x=>x.p===p);return it?it.v:0}),mx=Math.max(1,...vs.map(Math.abs)),w=Math.min(12,60/vs.length),h=22;
+ return`<svg width="${vs.length*(w+2)}" height="${h}" style="vertical-align:middle" aria-hidden="true"><line x1="0" x2="100%" y1="${h/2}" y2="${h/2}" stroke="var(--bd)"/>${vs.map((v,i)=>{const bh=Math.max(1,Math.abs(v)/mx*(h/2-1));return`<rect class="${v>=0?'cf':'ca'}" x="${i*(w+2)}" y="${v>=0?h/2-bh:h/2}" width="${w}" height="${bh}"/>`}).join('')}</svg>`}
+
+/* ---------- views ---------- */
+function renderAll(){if(!S.rows.length)return;ctlFill();renderDash();renderVar();renderComm();badges()}
+function ctlFill(){const s=$('mon'),mo=S.cfg.month;s.innerHTML=S.months.map(m=>`<option>${esc(m)}</option>`).join('');s.value=mo;
+ $('fy').innerHTML=MONL.map((n,i)=>`<option value="${i+1}">${n}</option>`).join('');$('fy').value=S.cfg.fy;
+ document.querySelectorAll('[data-cfg]').forEach(e=>{if(e.id!=='mon'&&e.id!=='fy'&&document.activeElement!==e)e.value=S.cfg[e.dataset.cfg]});
+ document.querySelectorAll('#viewseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.cfg.view))}
+function badges(){const p=pending(S.cfg.month),b=$('bg-var');b.hidden=!p;b.textContent=p;b.title=p+' reason(s) pending'}
+function viewLabel(){const x=ctxFor(S.cfg.month);return S.cfg.view==='ytd'?`Year to date (${x.ytdMs[0]} to ${S.cfg.month})`:S.cfg.month}
+function renderDash(){const m=S.cfg.month,x=ctxFor(m),V=viewData(),c=calcMonth(m),mB=V.rb?V.B/V.rb:0,mA=V.ra?V.A/V.ra:0,bps=Math.round((mA-mB)*1e4);
+ $('dt').textContent='Result: '+viewLabel();
+ $('kp').innerHTML=[['Budget profit',L(V.B),'',''],['Actual profit',L(V.A),'',''],['Variance',L(V.v,1),cl(V.v),(V.B?P(V.v/V.B):'–')+' of budget · '+(Math.abs(V.v)<.5?'on budget':V.v>0?'favourable':'adverse')],
+  ['Profit margin',(mA*100).toFixed(1)+'%',cl(bps),`budget ${(mB*100).toFixed(1)}% · ${bps>=0?'+':'−'}${Math.abs(bps)} bps`],
+  ['Year to date',L(x.ytd,1),cl(x.ytd),x.n+' month'+(x.n>1?'s':'')+' into the year'],
+  ['Full-year outlook',x.n<12?L(x.proj1,1):'Year complete',x.n<12?cl(x.proj1):'',x.n<12?`if ${m} gap continues · run-rate ${L(x.proj2,1)}`:'']].map(a=>`<div><span>${a[0]}</span><b class="${a[2]}">${a[1]}</b><small>${a[3]}</small></div>`).join('');
+ const bad=reconciles();$('chk').textContent=bad.length?'✗ Check failed for '+bad.join(', ')+': components do not add up to the variance.':'✓ Check passed: volume + mix + price + cost = total variance, for every line in every month.';
+ $('ins').innerHTML=insights(V,x).map(t=>`<li>${t}</li>`).join('');
+ chartBridge(V);chartTrend(m);chartProducts(V);$('c3t').textContent='Profit variance by product, '+viewLabel()+'. Hover for the drivers.'}
+function insights(V,x){const o=[],comps=[['Volume',V.vol],['Mix',V.mix],['Price',V.price],['Cost',V.cost]],gross=sum(comps,z=>Math.abs(z[1]));
+ if(gross>0){const t=comps.slice().sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))[0];o.push(`<b>${t[0]}</b> is the largest driver at ${L(t[1],1)} (${P(Math.abs(t[1])/gross)} of gross movement).`);
+  if(Math.abs(V.v)<.3*gross)o.push(`The components largely offset each other: net variance is ${L(V.v,1)}, hiding ${L(gross)} of gross movement.`)}
+ const its=V.items.slice().sort((a,b)=>Math.abs(b.v)-Math.abs(a.v)),tg=sum(its,i=>Math.abs(i.v));
+ if(tg>0&&its.length>2){let cu=0,n=0;for(const i of its){cu+=Math.abs(i.v);n++;if(cu/tg>=.8)break}o.push(`${n} of ${its.length} products account for ${P(cu/tg)} of line-level movement. Start the review there.`)}
+ const f=flagged(S.cfg.month),pd=pending(S.cfg.month);o.push(f.length?`${f.length} line${f.length>1?'s':''} crossed materiality in ${S.cfg.month}; ${pd?`<b>${pd} still need a reason</b>.`:'all have reasons.'}`:`No line crossed the materiality thresholds in ${S.cfg.month}.`);
+ const k=x.k,wl=calcMonth(S.cfg.month).items.filter(it=>it.v<0&&rep(it.p,k).c>=2).map(it=>it.p);if(wl.length)o.push(`<b>Recurring:</b> ${wl.map(esc).join(', ')} adverse and flagged in at least 2 of the last 3 months: likely structural, not one-off.`);
+ if(x.n<12&&x.proj1<0)o.push(`If the current gap persists, the year ends about ${L(Math.abs(x.proj1))} behind budget.`);return o}
+
+function renderVar(){const m=S.cfg.month,V=viewData(),k=S.months.indexOf(m),y=S.cfg.view==='ytd';
+ $('vt').textContent='Variance detail: '+viewLabel();$('vh').textContent=y?'Year-to-date view is read-only. Switch to Month to add reasons.':'Click a highlighted row to jump to its reason.';
+ const vc=v=>`<td class="${cl(v)}">${L(v,1)}</td>`;
+ const head='<tr><th>Product</th><th>Budget</th><th>Actual</th><th>Variance</th><th>Var %</th><th>Volume</th><th>Mix</th><th>Price</th><th>Cost</th><th>Trend</th><th>Repeat</th><th>Status</th></tr>';
+ const body=V.items.map(it=>{const f=fl(it),r=y?{c:0}:rep(it.p,k);return`<tr class="${f?'fl':''}" ${f&&!y?`data-go="${esc(it.p)}"`:''}><td>${esc(it.p)}${it.un?' <span class="bd in">unbudgeted</span>':''}</td><td>${L(it.B)}</td><td>${L(it.A)}</td>${vc(it.v)}<td class="${cl(it.v)}">${it.B?P(it.v/it.B):'–'}</td>${vc(it.vol)}${vc(it.mix)}${vc(it.price)}${vc(it.cost)}<td>${spark(it.p,k)}</td><td>${r.c?r.c+' of '+r.w+' adverse':'–'}</td><td>${f?'<span class="bd wr">Flagged</span>':'<span class="bd ok">Within limits</span>'}</td></tr>`}).join('');
+ $('tb').innerHTML=head+body+`<tr class="tot"><td>Total</td><td>${L(V.B)}</td><td>${L(V.A)}</td>${vc(V.v)}<td class="${cl(V.v)}">${V.B?P(V.v/V.B):'–'}</td>${vc(V.vol)}${vc(V.mix)}${vc(V.price)}${vc(V.cost)}<td></td><td></td><td></td></tr>`;
+ renderReasons()}
+function renderReasons(){const m=S.cfg.month,k=S.months.indexOf(m),f=flagged(m),prev=k>0?S.months[k-1]:null;
+ $('rh').textContent=`${m}: type one short, factual reason per flagged line. Click a suggestion to start, then edit. Classify each as timing, one-off or structural.`;
+ $('rs').innerHTML=f.length?f.map(it=>{const n=gn(m,it.p),td=topDriver(it),dir=td[1]>=0?'fav':'adv',own=n.o||OWN_DEF[td[0]],pn=prev?gn(prev,it.p):{},r=rep(it.p,k);
+  return`<div class="rc" data-p="${esc(it.p)}"><div class="rch"><b>${esc(it.p)}</b>${badge(it.v)}<span class="m">${L(it.v,1)} · ${it.B?P(Math.abs(it.v/it.B)):'–'} ${it.v>=0?'above':'below'} budget · mainly ${td[0]} (${L(td[1],1)})</span>${r.c>=2&&it.v<0?`<span class="bd wr">Recurring: adverse ${r.c} of last ${r.w} months</span>`:''}</div>
+  <div class="chips">${(CHIPS[td[0]][dir]||[]).map(c=>`<button class="chip" data-chip="${esc(c)}">${esc(c)}</button>`).join('')}${pn.r?`<button class="chip" data-prev="1" title="${esc(pn.r)}">↺ Same as ${esc(prev)}</button>`:''}</div>
+  <div class="rcg"><input class="rin" data-f="r" value="${esc(n.r||'')}" placeholder="Why did this happen? (factual, one line)" aria-label="Reason for ${esc(it.p)}"><select data-f="t" aria-label="Type"><option value="">Type: choose</option>${TYPES.map(t=>`<option ${n.t===t?'selected':''}>${t}</option>`).join('')}</select><select data-f="o" aria-label="Owner">${OWNERS.map(t=>`<option ${own===t?'selected':''}>${t}</option>`).join('')}</select></div></div>`}).join(''):'<p class="m" style="margin-top:10px">Nothing flagged in this month at the current thresholds.</p>';
+ updProg()}
+function updProg(){const m=S.cfg.month,f=flagged(m),d=f.length-pending(m);$('pg').style.width=(f.length?d/f.length*100:100)+'%';$('pgt').textContent=f.length?`${d} of ${f.length} flagged lines explained`:'';badges()}
+
+/* ---------- commentary ---------- */
+function buildComm(m,tone){const c=calcMonth(m),x=ctxFor(m),cf=S.cfg,rs=c.items,rB=c.rb,rA=c.ra,mB=rB?c.B/rB:0,mA=rA?c.A/rA:0,bps=Math.round((mA-mB)*1e4),g=cf.gen.trim(),ac=cf.act.trim();
+ const pc=(a,b)=>b?P(Math.abs(a/b-1)):'–',ab=(a,b,u,d)=>a>=b?u:d,N=v=>Math.round(v).toLocaleString('en-IN');
+ const comps=[['volume',c.vol],['mix',c.mix],['price',c.price],['cost',c.cost]].filter(z=>Math.abs(z[1])>=1),adv=comps.filter(z=>z[1]<0).sort((a,b)=>a[1]-b[1]),fav=comps.filter(z=>z[1]>0).sort((a,b)=>b[1]-a[1]),list=a=>a.map(z=>`${z[0]} (${L(z[1],1)})`).join(', ');
+ const es=`${m} profit of ${L(c.A)} was ${L(Math.abs(c.v))} (${c.B?P(Math.abs(c.v/c.B)):'–'}) ${c.v>=0?'ahead of':'behind'} the budget of ${L(c.B)}. Revenue of ${L(rA)} was ${pc(rA,rB)} ${ab(rA,rB,'above','below')} budget (${L(rA-rB,1)}), and profit margin was ${(mA*100).toFixed(1)}% against ${(mB*100).toFixed(1)}% budgeted (${bps>=0?'+':'−'}${Math.abs(bps)} bps). `+(adv.length?`Adverse movements: ${list(adv)}. `:'')+(fav.length?`${adv.length?'Partly offset by':'Supported by'}: ${list(fav)}.`:'');
+ const br=`Budget ${L(c.B)} → volume ${L(c.vol,1)} → mix ${L(c.mix,1)} → price ${L(c.price,1)} → cost ${L(c.cost,1)} → Actual ${L(c.A)}. The bridge reconciles to the total variance of ${L(c.v,1)}.`;
+ const kv=flagged(m).map(it=>{const n=gn(m,it.p),nt=(n.r||'').trim(),t=rep(it.p,x.k),d=[['volume',it.vol],['mix',it.mix],['price',it.price],['cost',it.cost]].sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])),tot=sum(d,z=>Math.abs(z[1])),use=d.filter(z=>Math.abs(z[1])>=.2*tot);if(!use.length)use.push(d[0]);
+  const tx={volume:`volume ${pc(it.au,it.bu)} ${ab(it.au,it.bu,'above','below')} budget (${N(it.au)} vs ${N(it.bu)} units), ${L(it.vol,1)}`,mix:`product mix ${it.mix>=0?'favourable':'adverse'}, ${L(it.mix,1)}`,
+   price:`realised price ${pc(it.ap,it.bp)} ${ab(it.ap,it.bp,'above','below')} budget (₹${+it.ap.toFixed(2)} vs ₹${+it.bp.toFixed(2)}), ${L(it.price,1)}`,cost:`unit cost ${pc(it.ac,it.bc)} ${ab(it.ac,it.bc,'above','below')} budget (₹${+it.ac.toFixed(2)} vs ₹${+it.bc.toFixed(2)}), ${L(it.cost,1)}`},top=use[0][0],own=n.o||OWN_DEF[top];
+  const ty=n.t?` (${TYPE_TXT[n.t]})`:'';
+  return{it,top,n,t:`${it.p}: ${L(it.v,1)} ${it.v>=0?'favourable':'adverse'} (${it.B?P(Math.abs(it.v/it.B)):'–'} ${it.v>=0?'above':'below'} budget; ${c.v?P(Math.abs(it.v/c.v)):'–'} of the total variance). Drivers: ${use.map(z=>tx[z[0]]).join('; ')}. ${nt?'Cause: '+nt.replace(/[.]$/,'')+ty+'.':(n.t?'Classified as '+TYPE_TXT[n.t]+'. ':'')+'Cause to be confirmed with '+own+'.'}${t.c>=2&&it.v<0?` Recurring: adverse in ${t.c} of the last ${t.w} months.`:''}`}});
+ const byT={};kv.forEach(z=>{if(z.n.t)byT[z.n.t]=(byT[z.n.t]||0)+z.it.v});const tl=Object.keys(byT).length?`Classification of flagged variances: ${TYPES.filter(t=>byT[t]!=null).map(t=>`${t.toLowerCase()} ${L(byT[t],1)}`).join(', ')}.`:'';
+ const wl=rs.filter(it=>it.v<0&&rep(it.p,x.k).c>=2).map(it=>it.p),okn=rs.filter(it=>!fl(it)).length;
+ let ytdLead='';if(x.ytdMs.length>1){const ya=agg(x.ytdMs).items.slice().sort((a,b)=>Math.abs(b.v)-Math.abs(a.v))[0];if(ya&&Math.abs(ya.v)>=1)ytdLead=` Year to date, the largest ${ya.v<0?'adverse':'favourable'} line is ${ya.p} (${L(ya.v,1)}).`}
+ const ol=`Year to date (${x.n} month${x.n>1?'s':''}), profit is ${L(Math.abs(x.ytd))} ${x.ytd>=0?'ahead of':'behind'} budget.${ytdLead}`+(x.n<12?` If ${m}’s gap persists for the remaining ${x.rem} months, the full-year variance would be about ${L(x.proj1,1)}`+(x.nlast>1?`; at the run-rate of the last ${x.nlast} months it would be about ${L(x.proj2,1)}.`:'.'):'')+(wl.length?` Watch-list: ${wl.join(', ')} (adverse in at least 2 of the last 3 months), indicating a structural rather than one-off issue.`:'')+(okn?` ${okn} other line${okn>1?'s':''} within materiality.`:'');
+ const sg={volume:p=>`Sales to present a recovery plan for ${p} (pipeline, channel, pricing support)`,mix:p=>`Sales to review product-mix targets for ${p}`,price:p=>`Review discount approvals and price realisation on ${p}`,cost:p=>`Procurement to review input-cost pass-through and supplier terms for ${p}`};
+ const sugg=[];kv.filter(z=>z.it.v<0).slice(0,3).forEach(z=>{sugg.push((z.n.t==='Timing'?`Track reversal of the ${z.it.p} timing variance next month`:z.n.t==='Structural'?`Reforecast ${z.it.p} for the remaining months`:sg[z.top](z.it.p))+' (suggested)')});
+ const acts=ac?ac.split(NL).join(';').split(';').map(s=>s.trim()).filter(Boolean):sugg,bl=a=>a.map(z=>'• '+z).join(NL);
+ const pd=kv.filter(z=>!(z.n.r||'').trim()),sign=[cf.entity&&'Entity: '+cf.entity,cf.prep&&'Prepared by: '+cf.prep,cf.rev&&'Reviewed by: '+cf.rev].filter(Boolean).join(' | ');
+ if(tone==='cfo')return[es,...kv.slice(0,2).map(z=>z.t),tl,ol,acts.length?'Next steps: '+acts.slice(0,2).join('; ')+'.':'',g?'Context: '+g:''].filter(Boolean).join(NL+NL);
+ if(tone==='email'){const hd=pd.length?`Could you confirm the cause for: ${pd.map(z=>`${z.it.p} (${z.n.o||OWN_DEF[z.top]})`).join(', ')}?`:'';
+  return['Subject: '+m+' variance summary: profit '+L(Math.abs(c.v))+' '+(c.v>=0?'ahead of':'behind')+' budget','Hi,',es,kv.length?'Key points:'+NL+bl(kv.slice(0,3).map(z=>z.t)):'No line crossed the materiality thresholds.',tl,ol,acts.length?'Proposed next steps:'+NL+bl(acts):'',hd,g?'Context: '+g:'','Regards,'+NL+(cf.prep||'')].filter(z=>z!=='').join(NL+NL)}
+ const parts=['EXECUTIVE SUMMARY',es,'','PROFIT BRIDGE',br,'','KEY VARIANCES',kv.length?bl(kv.slice(0,tone==='det'?99:3).map(z=>z.t)):'No line crossed the materiality thresholds.'];
+ if(tl)parts.push('',tl);
+ if(tone==='det'){parts.push('','ALL PRODUCTS');rs.forEach(it=>parts.push(`• ${it.p}: budget ${L(it.B)}, actual ${L(it.A)}, variance ${L(it.v,1)}${it.B?' ('+P(it.v/it.B)+')':''}`))}
+ parts.push('','OUTLOOK AND RISKS',ol);if(acts.length)parts.push('','NEXT STEPS',bl(acts));if(g)parts.push('','CONTEXT',g);if(sign)parts.push('','—',sign);
+ return parts.join(NL)}
+function renderComm(){if(!S.rows.length)return;const m=S.cfg.month,pd=pending(m);
+ $('ct').textContent='Commentary: '+m;
+ $('cs').innerHTML=pd?`<span class="bd wr">${pd} flagged line${pd>1?'s':''} without a reason</span> The text shows "Cause to be confirmed" for these. Add reasons on the Variances tab.`:'<span class="bd fv">All flagged lines have reasons</span>';
+ $('mb').hidden=!S.manual;if(!S.manual)$('cm').value=buildComm(m,S.cfg.tone)}
+function buildPrompt(){const m=S.cfg.month,c=calcMonth(m),x=ctxFor(m),tone=$('tone').selectedOptions[0].text,prev=x.prev?buildComm(x.prev,'cfo'):'';
+ return`You are an FP&A analyst. Write management commentary for ${m} in a "${tone}" format. Use ONLY the numbers below. Structure: Executive summary, Profit bridge, Key variances (quantify each driver), Outlook and risks, Next steps. Write like a CFO briefing: precise, no filler, 3 sentences per variance at most (what moved, why, what next). Do not invent reasons; where none is given, say the cause is under review and name the owning function. Keep favourable/adverse signs exactly as given (positive = favourable to profit).\n\nTotal: budget profit ${L(c.B)}, actual ${L(c.A)}, variance ${L(c.v,1)}. Volume ${L(c.vol,1)}, mix ${L(c.mix,1)}, price ${L(c.price,1)}, cost ${L(c.cost,1)}.\n\nFlagged items:\n`+flagged(m).map(it=>{const n=gn(m,it.p);return`- ${it.p}: variance ${L(it.v,1)} (volume ${L(it.vol,1)}, mix ${L(it.mix,1)}, price ${L(it.price,1)}, cost ${L(it.cost,1)}). Type: ${n.t||'not classified'}. Reason: ${(n.r||'').trim()||'not provided'}. Owner: ${n.o||OWN_DEF[topDriver(it)[0]]}`}).join(NL)+`\n\nContext: ${S.cfg.gen.trim()||'none'}. Management actions: ${S.cfg.act.trim()||'none'}\n\nYTD variance ${L(x.ytd,1)}; full-year if current gap continues ${L(x.proj1,1)}; at last-${x.nlast}-month run-rate ${L(x.proj2,1)}.`+(prev?`\n\nLast month's commentary, for consistent wording and to flag changes:\n${prev}`:'')}
+
+/* ---------- exports ---------- */
+const q=s=>'"'+String(s).replace(/"/g,'""')+'"',R=Math.round;
+function tables(){const sm=[['Month','Budget profit','Actual profit','Variance','Variance %','Volume','Mix','Price','Cost','Budget revenue','Actual revenue','Budget margin %','Actual margin %']],
+ d=[['Month','MonthNo','Product','Budget units','Actual units','Budget price','Actual price','Budget unit cost','Actual unit cost','Budget revenue','Actual revenue','Budget profit','Actual profit','Variance','Variance %','Volume effect','Mix effect','Price effect','Cost effect','Flagged','Type','Owner','Reason']],b=[['Month','MonthNo','Step','StepOrder','Amount']],cm=[['Month','Commentary']];
+ S.months.forEach((m,i)=>{const c=calcMonth(m);sm.push([m,R(c.B),R(c.A),R(c.v),c.B?+(c.v/c.B*100).toFixed(2):0,R(c.vol),R(c.mix),R(c.price),R(c.cost),R(c.rb),R(c.ra),c.rb?+(c.B/c.rb*100).toFixed(2):0,c.ra?+(c.A/c.ra*100).toFixed(2):0]);
+  c.items.forEach(it=>{const n=gn(m,it.p),f=fl(it);d.push([m,i+1,it.p,it.bu,it.au,+it.bp.toFixed(2),+it.ap.toFixed(2),+it.bc.toFixed(2),+it.ac.toFixed(2),R(it.rb),R(it.ra),R(it.B),R(it.A),R(it.v),it.B?+(it.v/it.B*100).toFixed(2):0,R(it.vol),R(it.mix),R(it.price),R(it.cost),f?'Yes':'No',f?(n.t||''):'',f?(n.o||OWN_DEF[topDriver(it)[0]]):'',f?(n.r||''):''])});
+  [['Budget profit',c.B],['Volume',c.vol],['Mix',c.mix],['Price',c.price],['Cost',c.cost],['Actual profit',c.A]].forEach((s,j)=>b.push([m,i+1,s[0],j+1,R(s[1])]));
+  cm.push([m,m===S.cfg.month&&S.manual?$('cm').value:buildComm(m,S.cfg.tone)])});
+ return[['Summary',sm],['Variance Detail',d],['Bridge',b],['Commentary',cm]]}
+const toCSV=rows=>rows.map(r=>r.map(v=>typeof v==='number'?v:q(v)).join(',')).join(NL);
+function xlsXML(sheets){const x=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'');
+ return'<?xml version="1.0"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Styles><Style ss:ID="h"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#3454D1" ss:Pattern="Solid"/></Style><Style ss:ID="n"><NumberFormat ss:Format="#,##0;[Red]-#,##0"/></Style><Style ss:ID="w"><Alignment ss:WrapText="1" ss:Vertical="Top"/></Style></Styles>'+
+ sheets.map(([nm,rows])=>`<Worksheet ss:Name="${x(nm)}"><Table>${rows.map((r,i)=>`<Row>${r.map(v=>typeof v==='number'&&isFinite(v)?`<Cell${Number.isInteger(v)?' ss:StyleID="n"':''}><Data ss:Type="Number">${v}</Data></Cell>`:`<Cell${i===0?' ss:StyleID="h"':String(v).includes(NL)?' ss:StyleID="w"':''}><Data ss:Type="String">${x(v)}</Data></Cell>`).join('')}</Row>`).join('')}</Table></Worksheet>`).join('')+'</Workbook>'}
+function reportHTML(){const m=S.cfg.month,c=calcMonth(m),x=ctxFor(m),cf=S.cfg,st='style="border-collapse:collapse;width:100%;font-size:11px"',td='style="border:1px solid #bbb;padding:4px 6px;text-align:right"',tl='style="border:1px solid #bbb;padding:4px 6px;text-align:left"',th='style="border:1px solid #bbb;padding:4px 6px;background:#e8edff;text-align:right"';
+ const txt=($('cm').value||buildComm(m,cf.tone)).split(NL).map(l=>{const h=/^[A-Z][A-Z &]+$/.test(l.trim())&&l.trim().length>3;return l.trim()?(h?`<h3 style="margin:12px 0 2px;font-size:12px;color:#3454d1">${esc(l)}</h3>`:`<p style="margin:3px 0;font-size:11.5px">${esc(l)}</p>`):''}).join('');
+ const f=flagged(m);
+ return`<div style="font-family:Calibri,Arial,sans-serif;color:#000"><h1 style="font-size:18px;margin:0">${esc(cf.entity||'Variance report')}: ${esc(m)}</h1><p style="font-size:11px;color:#555">Budget vs actual profit variance · generated ${new Date().toLocaleDateString('en-IN')}</p>
+ <table ${st}><tr><th ${th}>Budget profit</th><th ${th}>Actual profit</th><th ${th}>Variance</th><th ${th}>YTD variance</th><th ${th}>Full-year if gap continues</th></tr><tr><td ${td}>${L(c.B)}</td><td ${td}>${L(c.A)}</td><td ${td}>${L(c.v,1)}</td><td ${td}>${L(x.ytd,1)}</td><td ${td}>${x.n<12?L(x.proj1,1):'–'}</td></tr></table>
+ <h3 style="margin:12px 0 2px;font-size:12px;color:#3454d1">PROFIT BRIDGE</h3><table ${st}><tr>${['Budget','Volume','Mix','Price','Cost','Actual'].map(h=>`<th ${th}>${h}</th>`).join('')}</tr><tr>${[c.B,c.vol,c.mix,c.price,c.cost,c.A].map((v,i)=>`<td ${td}>${i&&i<5?L(v,1):L(v)}</td>`).join('')}</tr></table>
+ <h3 style="margin:12px 0 2px;font-size:12px;color:#3454d1">VARIANCE BY PRODUCT</h3><table ${st}><tr><th ${th} style="text-align:left">Product</th>${['Budget','Actual','Variance','Var %','Volume','Mix','Price','Cost'].map(h=>`<th ${th}>${h}</th>`).join('')}</tr>${c.items.map(it=>`<tr><td ${tl}>${esc(it.p)}</td><td ${td}>${L(it.B)}</td><td ${td}>${L(it.A)}</td><td ${td}>${L(it.v,1)}</td><td ${td}>${it.B?P(it.v/it.B):'–'}</td><td ${td}>${L(it.vol,1)}</td><td ${td}>${L(it.mix,1)}</td><td ${td}>${L(it.price,1)}</td><td ${td}>${L(it.cost,1)}</td></tr>`).join('')}</table>
+ ${f.length?`<h3 style="margin:12px 0 2px;font-size:12px;color:#3454d1">FLAGGED LINES AND REASONS</h3><table ${st}><tr><th ${th} style="text-align:left">Product</th><th ${th} style="text-align:left">Type</th><th ${th} style="text-align:left">Owner</th><th ${th} style="text-align:left">Reason</th></tr>${f.map(it=>{const n=gn(m,it.p);return`<tr><td ${tl}>${esc(it.p)}</td><td ${tl}>${esc(n.t||'')}</td><td ${tl}>${esc(n.o||OWN_DEF[topDriver(it)[0]])}</td><td ${tl}>${esc(n.r||'Pending')}</td></tr>`}).join('')}</table>`:''}
+ <h2 style="font-size:14px;margin:16px 0 4px">Commentary</h2>${txt}
+ <table style="width:100%;margin-top:28px;font-size:11px"><tr><td style="width:50%">Prepared by: ${esc(cf.prep||'______________')}<br>Date: ______________</td><td>Reviewed by: ${esc(cf.rev||'______________')}<br>Date: ______________</td></tr></table></div>`}
+function bi(){const t=tables().slice(1),nm=['Variance_Detail','Bridge','Commentary'];$('pbo').innerHTML=t.map((s,i)=>{const csv=toCSV(s[1]);return`<p class="m" style="margin-top:10px"><b>${nm[i]}.csv</b></p><textarea rows="3" id="bi${i}" readonly>${esc(csv)}</textarea><button data-bic="${i}">Copy</button><button class="s" data-bid="${i}" data-n="${nm[i]}.csv">Download</button>`}).join('')}
+
+/* ---------- navigation ---------- */
+function go(t){S.tab=t;['data','dash','var','com','exp'].forEach(k=>$('s-'+k).hidden=k!==t);document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));scrollTo(0,0)}
+function applyTheme(){const t=S.cfg.theme;if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme}
+function loadSample(){$('csv').value=SAMPLE;document.querySelector('input[name=mode][value=replace]').checked=true;analyse()}
+function newRowsFrom(obj){S.rows=obj.rows||[];Object.assign(S.cfg,obj.cfg||{});S.notes=obj.notes||{};setup();runChecks({});S.manual=false;$('ctl').hidden=false;document.querySelectorAll('#tabs button').forEach(b=>b.disabled=false);renderHealth();renderAll()}
+
+/* ---------- events ---------- */
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)go(b.dataset.t)};
+$('go').onclick=analyse;$('smp').onclick=loadSample;
+$('tpl').onclick=()=>dl('variance_template.csv','text/csv','Month,Product,Budget_Units,Budget_Price,Budget_Cost,Actual_Units,Actual_Price,Actual_Cost'+NL+'Apr-26,Product A,1000,100,60,980,100,61'+NL+'Apr-26,Product B,500,250,150,520,245,150');
+$('fi').onchange=e=>readFile(e.target.files[0],t=>{$('csv').value=t;analyse()});
+const dz=$('drop');['dragover','dragenter'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('over')}));['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('over')}));
+dz.addEventListener('drop',e=>readFile(e.dataTransfer.files[0],t=>{$('csv').value=t;analyse()}));
+$('mapok').onclick=()=>{const map={};document.querySelectorAll('[data-map]').forEach(s=>map[s.dataset.map]=+s.value);if(Object.values(map).some(v=>v<0)){err('Choose a column for every field.');return}finish(S.raw,map)};
+document.addEventListener('change',e=>{const t=e.target,k=t.dataset&&t.dataset.cfg;if(!k)return;
+ let v=t.value;if(['pct','amt','fy'].includes(k))v=+v||0;if(k==='fy')v=+t.value;S.cfg[k]=v;
+ if(['gen','act','entity','prep','rev'].includes(k)){saveSoon();renderComm();return}
+ if(k==='tone'||k==='month')S.manual=false;saveSoon();if(S.rows.length)renderAll()});
+document.addEventListener('input',e=>{const t=e.target,k=t.dataset&&t.dataset.cfg;if(k&&['gen','act','entity','prep','rev'].includes(k)){S.cfg[k]=t.value;saveSoon();renderComm()}});
+$('viewseg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.cfg.view=b.dataset.v;saveSoon();renderAll()};
+$('tb').onclick=e=>{const r=e.target.closest('tr[data-go]');if(!r)return;const c=[...document.querySelectorAll('.rc')].find(x=>x.dataset.p===r.dataset.go);if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1400)}};
+$('rs').addEventListener('input',e=>{const c=e.target.closest('.rc'),f=e.target.dataset.f;if(!c||!f)return;sn(S.cfg.month,c.dataset.p,f,e.target.value);updProg();renderComm()});
+$('rs').addEventListener('change',e=>{const c=e.target.closest('.rc'),f=e.target.dataset.f;if(!c||!f)return;sn(S.cfg.month,c.dataset.p,f,e.target.value);renderComm()});
+$('rs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.closest('.rc'),m=S.cfg.month,p=c.dataset.p;
+ if(b.dataset.chip){const i=c.querySelector('.rin'),v=i.value.trim();if(v.includes(b.dataset.chip))return;i.value=v?v.replace(/[.;]\s*$/,'')+'; '+b.dataset.chip:b.dataset.chip;sn(m,p,'r',i.value)}
+ else if(b.dataset.prev){const pn=gn(S.months[S.months.indexOf(m)-1],p);['r','t','o'].forEach(f=>{if(pn[f])sn(m,p,f,pn[f])});renderReasons()}
+ updProg();renderComm()});
+$('cm').oninput=()=>{S.manual=true;$('mb').hidden=false};
+$('regen').onclick=()=>{S.manual=false;renderComm()};
+$('cp1').onclick=()=>cp($('cm').value);$('xc').onclick=()=>cp($('cm').value);
+$('ai').onclick=()=>{$('pw').hidden=false;$('pt').value=buildPrompt()};$('cp2').onclick=()=>cp($('pt').value,'Prompt copied');
+$('xw').onclick=()=>dl(`Variance_${S.cfg.month}.doc`,'application/msword','<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Variance report</title></head><body>'+reportHTML()+'</body></html>');
+$('xp').onclick=()=>{$('print').innerHTML=reportHTML();try{print()}catch(e){toast('Printing is blocked here. Download the Word file instead.')}};
+$('xx').onclick=()=>dl('Variance_Workbook.xml','application/vnd.ms-excel',xlsXML(tables()));
+$('xb').onclick=bi;
+$('pbo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.bic!=null)cp($('bi'+b.dataset.bic).value);if(b.dataset.bid!=null)dl(b.dataset.n,'text/csv',$('bi'+b.dataset.bid).value)});
+$('xs').onclick=()=>dl('variance_project.json','application/json',JSON.stringify({v:3,rows:S.rows,cfg:S.cfg,notes:S.notes}));
+$('pj').onchange=e=>readFile(e.target.files[0],t=>{try{const o=JSON.parse(t);if(!Array.isArray(o.rows))throw 0;newRowsFrom(o);persist();go('dash');toast('Project loaded')}catch(x){toast('That file is not a valid project')}});
+$('thm').onclick=()=>{S.cfg.theme=S.cfg.theme===''?'dark':S.cfg.theme==='dark'?'light':'';applyTheme();saveSoon();toast('Theme: '+(S.cfg.theme||'auto'))};
+let _rc=0;$('rst').onclick=()=>{if(!_rc){_rc=1;$('rst').textContent='Click again to erase everything';setTimeout(()=>{_rc=0;$('rst').textContent='Reset'},3000);return}try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
+
+/* ---------- init ---------- */
+(function init(){$('fy').innerHTML=MONL.map((n,i)=>`<option value="${i+1}">${n}</option>`).join('');
+ try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&Array.isArray(o.rows)&&o.rows.length){newRowsFrom(o);go('dash');applyTheme();return}}catch(e){}
+ ctlFill();applyTheme();go('data')})();
+</script></body></html>
